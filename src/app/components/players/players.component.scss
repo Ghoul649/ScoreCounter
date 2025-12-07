@@ -1,0 +1,77 @@
+:host {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    background-color: var(--mat-sys-surface-container-lowest);
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+}
+
+.header, .player-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 3rem;
+    padding-inline: 0.5rem;
+    border-radius: 0.25rem;
+}
+
+.player-row {
+    padding-inline-end: 1.25rem;
+    &:focus-within {
+        background-color: var(--mat-sys-surface-container-low);
+    }
+}
+
+.header .title {
+    flex: 1 1;
+    font: var(--mat-sys-headline-medium);
+    user-select: none;
+}
+
+.player-rank {
+    width: 1.25rem;
+    font: var(--mat-sys-label-medium);
+    opacity: 0.5;
+
+    &.winner {
+        opacity: 1;
+        color: var(--mat-sys-primary);
+        font: var(--mat-sys-title-medium);
+    }
+}
+
+.player-name {
+    font: var(--mat-sys-title-medium);
+}
+
+.player-input {
+    flex: 1 1;
+    width: 5rem;
+    display: flex;
+    justify-content: end;
+}
+
+.player-score {
+    text-align: end;
+    width: 2.5rem;
+    font: var(--mat-sys-title-medium)
+}
+
+.player-input {
+    input {
+        padding: 0.25rem;
+        font: var(--mat-sys-label-medium);
+        color: var(--mat-sys-primary);
+        outline: none;
+        background-color: var(--mat-sys-surface-container-lowest);
+        border: none;
+        border-radius: 0.125rem;
+        text-align: end;
+    }
+}
+
+.player-name, .player-rank, .player-score {
+    pointer-events: none;
+    user-select: none;
+}

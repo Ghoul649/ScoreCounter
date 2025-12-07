@@ -1,0 +1,65 @@
+<mat-menu>
+  <button mat-menu-item [matMenuTriggerFor]="rankingConditionMenu">
+    <mat-icon>format_list_numbered</mat-icon>
+    <span i18n="@@main-menu-ranking-condition">Ranking condition</span>
+  </button>
+  <mat-menu #rankingConditionMenu>
+    @for (option of rankingConditionOptions; track option.value) {
+      @let matches = option.value === config.rankingCondition;
+    <button
+      mat-menu-item
+      [disabled]="matches"
+      (click)="onWinByOptionClicked(option.value)"
+    >
+      {{ option.display }}
+      <mat-icon class="menu-suffix-icon" [class.hidden]="!matches">
+        done
+      </mat-icon>
+    </button>
+    }
+  </mat-menu>
+  <button mat-menu-item [matMenuTriggerFor]="sortMenu">
+    <mat-icon>sort_by_alpha</mat-icon>
+    <span i18n="@@main-menu-sort-by">Sorting</span>
+  </button>
+  <mat-menu #sortMenu>
+    @for (option of sortOptions; track option.value) {
+    <button
+      mat-menu-item
+      (click)="onSortByOptionClicked(option.value)"
+    >
+      {{ option.display }}
+      @if (option.value === null && config.sort === null) {
+        <mat-icon class="menu-suffix-icon">
+          done
+        </mat-icon>
+      } @else if(config.sort && option.value === config.sort.by) {
+        <mat-icon class="menu-suffix-icon">
+          {{config.sort.direction === 'asc' ? 'arrow_drop_down' : 'arrow_drop_up'}}
+        </mat-icon>
+      } @else {
+        <mat-icon class="menu-suffix-icon hidden"></mat-icon>
+      }
+    </button>
+    }
+  </mat-menu>
+  @if(stage !== 'new') {
+  <mat-divider></mat-divider>
+
+  <button mat-menu-item (click)="onAddPlayerClicked()">
+    <mat-icon>person_add</mat-icon>
+    <span i18n="@@main-menu-add-player">Add Player</span>
+  </button>
+  }
+
+  <mat-divider></mat-divider>
+
+  <button mat-menu-item (click)="onResetGameClicked()">
+    <mat-icon>delete_history</mat-icon>
+    <span i18n="@@main-menu-reset-game">Reset Game</span>
+  </button>
+  <button mat-menu-item (click)="onResetAllClicked()">
+    <mat-icon>delete_forever</mat-icon>
+    <span i18n="@@main-menu-reset-all">Reset All</span>
+  </button>
+</mat-menu>

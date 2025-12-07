@@ -1,0 +1,8 @@
+button .menu-suffix-icon {
+  order: 1;
+  margin-inline: 3rem 0;
+
+  &.hidden {
+    visibility: hidden;
+  }
+}

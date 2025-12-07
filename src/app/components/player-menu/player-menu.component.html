@@ -1,0 +1,12 @@
+<mat-menu>
+  <ng-template matMenuContent let-player>
+    <button mat-menu-item (click)="onEditClicked(player)">
+      <mat-icon>mode_edit</mat-icon>
+      <span i18n="@@player-menu-edit">Edit Player</span>
+    </button>
+    <button mat-menu-item (click)="onDeleteClicked(player)">
+      <mat-icon>delete_forever</mat-icon>
+      <span i18n="@@player-menu-delete">Delete Player</span>
+    </button>
+  </ng-template>
+</mat-menu>

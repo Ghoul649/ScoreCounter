@@ -1,0 +1,8 @@
+@use "@angular/material" as mat;
+
+.large-button {
+    @include mat.button-overrides((
+        filled-container-height: 56px,
+        filled-horizontal-padding: 28px,
+    ));
+}
