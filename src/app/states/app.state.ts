@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { computed, Injectable } from '@angular/core';
 import { SavedState } from '../utils/saved-state';
 import { LocalStorageEngine } from '../utils/storage-engine';
 
@@ -47,10 +47,11 @@ export class AppState extends SavedState<AppStateModel> {
   }
 
   //Selectors
-  readonly stage$ = this.createSelector((state) => state.stage);
-  readonly config$ = this.createSelector((state) => state.config);
-  readonly players$ = this.createSelector((state) => state.players);
-  readonly rankedPlayers$ = this.createSelector((state) => {
+  readonly stage = computed(() => this.state().stage);
+  readonly config = computed(() => this.state().config);
+  readonly players = computed(() => this.state().players);
+  readonly rankedPlayers = computed(() => {
+    const state = this.state();
     const rankedPlayers = this._rankPlayers(state.players, state.config.rankingCondition);
 
     if (state.config.sort) {

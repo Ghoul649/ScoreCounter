@@ -40,7 +40,7 @@ export class EditPlayerDialogComponent {
   readonly INVALID_SCORE_ERROR = 'invalidScore';
 
   private _buildForm() {
-    const players = this._state.rankedPlayers$.value;
+    const players = this._state.rankedPlayers();
     const nameValidator: ValidatorFn = (ctr) => {
       if (players.find((p) => p.name === ctr.value && p.name !== this._data.name)) {
         return { [this.PLAYER_EXISTS_ERROR]: true };

@@ -11,7 +11,7 @@
     <mat-label i18n="@@add-player-dlg-player-name">Player name</mat-label>
     <input matInput [formControl]="name" [matAutocomplete]="autocomplete" />
     <mat-autocomplete #autocomplete>
-      @for(nameOption of nameOptions$ | async; track nameOption) {
+      @for(nameOption of nameOptions(); track nameOption) {
       <mat-option
         [value]="nameOption"
         [matContextMenuTriggerFor]="optionContextMenu"

@@ -5,7 +5,7 @@
   </button>
   <mat-menu #rankingConditionMenu>
     @for (option of rankingConditionOptions; track option.value) {
-      @let matches = option.value === config.rankingCondition;
+      @let matches = option.value === config().rankingCondition;
     <button
       mat-menu-item
       [disabled]="matches"
@@ -23,19 +23,21 @@
     <span i18n="@@main-menu-sort-by">Sorting</span>
   </button>
   <mat-menu #sortMenu>
+    @let sort = config().sort;
+    
     @for (option of sortOptions; track option.value) {
     <button
       mat-menu-item
       (click)="onSortByOptionClicked(option.value)"
     >
       {{ option.display }}
-      @if (option.value === null && config.sort === null) {
+      @if (option.value === null && sort === null) {
         <mat-icon class="menu-suffix-icon">
           done
         </mat-icon>
-      } @else if(config.sort && option.value === config.sort.by) {
+      } @else if(sort && option.value === sort.by) {
         <mat-icon class="menu-suffix-icon">
-          {{config.sort.direction === 'asc' ? 'arrow_drop_down' : 'arrow_drop_up'}}
+          {{sort.direction === 'asc' ? 'arrow_drop_down' : 'arrow_drop_up'}}
         </mat-icon>
       } @else {
         <mat-icon class="menu-suffix-icon hidden"></mat-icon>
@@ -43,7 +45,7 @@
     </button>
     }
   </mat-menu>
-  @if(stage !== 'new') {
+  @if(stage() !== 'new') {
   <mat-divider></mat-divider>
 
   <button mat-menu-item (click)="onAddPlayerClicked()">

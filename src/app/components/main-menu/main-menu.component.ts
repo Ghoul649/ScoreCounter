@@ -20,7 +20,7 @@ import { AddPlayerDialogComponent } from '../add-players-dialog/add-player-dialo
   styleUrl: './main-menu.component.scss',
   imports: [MatMenuModule, MatIcon, MatDivider, MatDialogModule],
 })
-export class MainMenuComponent implements OnInit, OnDestroy {
+export class MainMenuComponent {
   private readonly _state = inject(AppState);
   private readonly _dialog = inject(MatDialog);
 
@@ -41,37 +41,21 @@ export class MainMenuComponent implements OnInit, OnDestroy {
     },
   ];
 
-  config!: AppStateModel['config'];
-  stage!: GameStage;
+  readonly config = this._state.config;
+  readonly stage = this._state.stage;
 
   @ViewChild(MatMenu, { static: true }) matMenu!: MatMenu;
-
-  private readonly subscription = new Subscription();
-
-  ngOnInit(): void {
-    {
-      const sub = this._state.config$.subscribe((config) => (this.config = config));
-      this.subscription.add(sub);
-    }
-    {
-      const sub = this._state.stage$.subscribe((stage) => (this.stage = stage));
-      this.subscription.add(sub);
-    }
-  }
-
-  ngOnDestroy(): void {
-    this.subscription.unsubscribe();
-  }
 
   onWinByOptionClicked(value: RankingCondition) {
     this._state.updateConfig({ rankingCondition: value });
   }
 
   onSortByOptionClicked(value: (typeof this.sortOptions)[number]['value']) {
+    const config = this.config();
     if (value === null) {
       this._state.updateConfig({ sort: null });
-    } else if (this.config.sort !== null && value === this.config.sort.by) {
-      const direction = this.config.sort.direction === 'asc' ? 'desc' : 'asc';
+    } else if (config.sort !== null && value === config.sort.by) {
+      const direction = config.sort.direction === 'asc' ? 'desc' : 'asc';
       this._state.updateConfig({ sort: { by: value, direction } });
     } else {
       this._state.updateConfig({ sort: { by: value, direction: 'asc' } });

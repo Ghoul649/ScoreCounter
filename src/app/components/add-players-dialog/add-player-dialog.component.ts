@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, computed, inject, OnDestroy, OnInit } from '@angular/core';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
@@ -16,6 +16,7 @@ import { combineLatest, map, startWith } from 'rxjs';
 import { NamesState } from '../../states/names.state';
 import { AsyncPipe } from '@angular/common';
 import { MatMenu, MatContextMenuTrigger, MatMenuContent, MatMenuItem } from "@angular/material/menu";
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'sc-add-player-dialog',
@@ -30,14 +31,13 @@ import { MatMenu, MatContextMenuTrigger, MatMenuContent, MatMenuItem } from "@an
     MatAutocomplete,
     ReactiveFormsModule,
     MatOption,
-    AsyncPipe,
     MatAutocompleteTrigger,
     MatAutocomplete,
     MatMenu,
     MatContextMenuTrigger,
     MatMenuContent,
     MatMenuItem
-],
+  ],
 })
 export class AddPlayerDialogComponent {
   private readonly _fb = inject(NonNullableFormBuilder);
@@ -51,22 +51,26 @@ export class AddPlayerDialogComponent {
   readonly PLAYER_EXISTS_ERROR = 'playerExists';
   readonly INVALID_SCORE_ERROR = 'invalidScore';
 
-  readonly nameOptions$ = combineLatest([
-    this._state.players$,
-    this._namesState.names$,
-    this.form.controls.name.valueChanges.pipe(startWith(this.form.controls.name.value)),
-  ]).pipe(
-    map(([players, names, search]) => {
-      const availableNames = names.filter((name) => !players.find((p) => p.name === name)).sort();
-      if (!search) {
-        return availableNames;
-      }
-      return availableNames.filter((name) => name.toLowerCase().includes(search.toLowerCase()));
-    })
-  );
+  readonly playerNameInput = toSignal(this.form.controls.name.valueChanges.pipe(
+    startWith(this.form.controls.name.value)
+  ));
+
+  readonly availableNames = computed(() => {
+    const players = this._state.players();
+    return this._namesState.names().filter((name) => !players.find((p) => p.name === name)).sort();
+  });
+
+  readonly nameOptions = computed(() => {
+    const input = this.playerNameInput();
+    if (!input) {
+      return this.availableNames();
+    }
+    return this.availableNames()
+      .filter((name) => name.toLowerCase().includes(input.toLowerCase()));
+  });
 
   private _buildForm() {
-    const players = this._state.rankedPlayers$.value;
+    const players = this._state.rankedPlayers();
     const nameValidator: ValidatorFn = (ctr) => {
       if (players.find((p) => p.name === ctr.value)) {
         return { [this.PLAYER_EXISTS_ERROR]: true };

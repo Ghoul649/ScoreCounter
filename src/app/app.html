@@ -1,7 +1,7 @@
 <h1 i18n="@@title">SCORE COUNTER</h1>
 
-<sc-players [players]="players" [enableWriting]="updatinScores">
-  @if(stage === 'new') {
+<sc-players [players]="players()" [enableWriting]="updatingScores()">
+  @if(stage() === 'new') {
   <button mat-icon-button (click)="menu.onAddPlayerClicked()">
     <mat-icon>person_add</mat-icon>
   </button>
@@ -12,15 +12,15 @@
 </sc-players>
 
 <div class="actions">
-  @switch(stage) { 
+  @switch(stage()) { 
     @case ('new') {
-      <button mat-flat-button class="large-button" [disabled]="!players.length" (click)="onStartClicked()">
+      <button mat-flat-button class="large-button" [disabled]="!players().length" (click)="onStartClicked()">
         <mat-icon>play_arrow</mat-icon>
         <span i18n="@@start-btn">START</span>
       </button>
     } 
     @case ('in-progress') {
-      @if (updatinScores) {
+      @if (updatingScores()) {
         <button mat-flat-button class="warn large-button" (click)="onCancelClicked()">
           <mat-icon>close</mat-icon>
           <span i18n="@@cancel-btn">CANCEL</span>
