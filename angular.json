@@ -27,7 +27,8 @@
           "options": {
             "outputPath": "docs",
             "localize": [
-              "ua-UK"
+              "ua-UK",
+              "en-US"
             ],
             "browser": "src/main.ts",
             "polyfills": [
