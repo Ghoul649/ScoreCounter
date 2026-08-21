@@ -1,4 +1,4 @@
-import { Component, ElementRef, inject, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, ElementRef, inject, Input, OnChanges, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { MatListModule } from '@angular/material/list';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -15,6 +15,7 @@ import { MatRipple } from '@angular/material/core';
   selector: 'sc-players',
   templateUrl: './players.component.html',
   styleUrl: './players.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatListModule,
     MatButtonModule,

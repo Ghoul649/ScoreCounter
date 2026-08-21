@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatMenu, MatMenuModule } from '@angular/material/menu';
 import {
   AppState,
@@ -18,6 +18,7 @@ import { AddPlayerDialogComponent } from '../add-players-dialog/add-player-dialo
   selector: 'sc-main-menu',
   templateUrl: './main-menu.component.html',
   styleUrl: './main-menu.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [MatMenuModule, MatIcon, MatDivider, MatDialogModule],
 })
 export class MainMenuComponent {

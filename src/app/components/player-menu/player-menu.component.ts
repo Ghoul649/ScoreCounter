@@ -1,4 +1,4 @@
-import { Component, inject, ViewChild } from '@angular/core';
+import { Component, inject, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatMenu, MatMenuModule } from '@angular/material/menu';
 import { AppState, RankedPlayer } from '../../states/app.state';
 import { MatIcon } from '@angular/material/icon';
@@ -9,6 +9,7 @@ import { EditPlayerDialogComponent } from '../edit-players-dialog/edit-player-di
   selector: 'sc-player-menu',
   templateUrl: './player-menu.component.html',
   styleUrl: './player-menu.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [MatMenuModule, MatIcon, MatDialogModule]
 })
 export class PlayerMenuComponent {

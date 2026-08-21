@@ -1,4 +1,4 @@
-import { Component, inject, signal, ViewChild } from '@angular/core';
+import { Component, inject, signal, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { PlayersComponent } from './components/players/players.component';
 import { AppState } from './states/app.state';
 import { MatButton, MatIconButton } from '@angular/material/button';
@@ -10,6 +10,7 @@ import { MainMenuComponent } from './components/main-menu/main-menu.component';
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [PlayersComponent, MatButton, MatIconButton, MatIcon, MatMenuModule, MainMenuComponent],
 })
 export class AppComponent {
