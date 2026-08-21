@@ -16,7 +16,7 @@ import { MainMenuComponent } from './components/main-menu/main-menu.component';
 export class AppComponent {
   private readonly _state = inject(AppState);
   @ViewChild(PlayersComponent, { static: true }) playersForm!: PlayersComponent;
-  
+
   readonly updatingScores = signal(false);
   readonly players = this._state.rankedPlayers;
   readonly stage = this._state.stage;
@@ -34,12 +34,15 @@ export class AppComponent {
   }
 
   onSaveScoreClicked() {
-    if (!this.playersForm.isValid) {
+    if (!this.playersForm.isValid()) {
       throw new Error('Form is invalid');
     }
     this.updatingScores.set(false);
 
-    const updates = this.playersForm.getFormValue();
+    const playerUpdates = this.playersForm.formValue();
+    const updates: Record<string, number> = {};
+    playerUpdates.forEach((player) => updates[player.name] = player.score);
     this._state.addScores(updates);
+    this.playersForm.reset();
   }
 }

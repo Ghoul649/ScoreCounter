@@ -1,4 +1,4 @@
-import { computed, Injectable } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { SavedState } from '../utils/saved-state';
 import { LocalStorageEngine } from '../utils/storage-engine';
 
@@ -12,7 +12,7 @@ export class NamesState extends SavedState<string[]> {
   }
 
   readonly names = this.state;
-  
+
   addName(name: string) {
     this.update(state => {
       if (state.includes(name)) {

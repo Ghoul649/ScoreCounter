@@ -1,16 +1,12 @@
-import { Component, inject, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatMenu, MatMenuModule } from '@angular/material/menu';
 import {
   AppState,
-  AppStateModel,
-  GameStage,
   PlayerSortBy,
-  PlayerSorting,
   RankingCondition,
 } from '../../states/app.state';
 import { MatIcon } from '@angular/material/icon';
 import { MatDivider } from '@angular/material/divider';
-import { Subscription } from 'rxjs';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { AddPlayerDialogComponent } from '../add-players-dialog/add-player-dialog.component';
 

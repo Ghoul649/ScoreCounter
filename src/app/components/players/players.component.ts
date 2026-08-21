@@ -1,21 +1,35 @@
-import { Component, ElementRef, inject, Input, OnChanges, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  inject,
+  input,
+  linkedSignal,
+  computed,
+  afterRenderEffect,
+} from '@angular/core';
 import { MatListModule } from '@angular/material/list';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { FormBuilder, FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ScoreInputDirective } from '../../directives/score-input.directive';
 import { KeyboardNavigationItemDirective } from '../../directives/keyboard-navigation-item.directive';
 import { KeyboardNavigationListDirective } from '../../directives/keyboard-navigation-list.directive';
 import { RankedPlayer } from '../../states/app.state';
 import { MatMenuModule } from '@angular/material/menu';
-import { PlayerMenuComponent } from "../player-menu/player-menu.component";
+import { PlayerMenuComponent } from '../player-menu/player-menu.component';
 import { MatRipple } from '@angular/material/core';
+import { applyEach, form, FormField, readonly } from '@angular/forms/signals';
+
+interface FormModel {
+  players: {
+    name: string;
+    score: number | null;
+  }[];
+}
 
 @Component({
   selector: 'sc-players',
   templateUrl: './players.component.html',
   styleUrl: './players.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatListModule,
     MatButtonModule,
@@ -23,56 +37,50 @@ import { MatRipple } from '@angular/material/core';
     ScoreInputDirective,
     KeyboardNavigationListDirective,
     KeyboardNavigationItemDirective,
-    FormsModule,
-    ReactiveFormsModule,
+    FormField,
     MatMenuModule,
     PlayerMenuComponent,
     MatRipple,
-],
+  ],
 })
-export class PlayersComponent implements OnChanges {
-  private readonly _fb = inject(FormBuilder);
-  private readonly _host = inject<ElementRef<HTMLElement>>(ElementRef);
+export class PlayersComponent {
+  readonly #host = inject<ElementRef<HTMLElement>>(ElementRef);
 
-  @Input({ required: true }) players!: RankedPlayer[];
-  @Input() enableWriting = false;
+  readonly players = input.required<RankedPlayer[]>();
+  readonly enableWriting = input<boolean>(false);
 
-  form?: ReturnType<typeof this._createForm>;
+  readonly #model = linkedSignal<RankedPlayer[], FormModel>({
+    source: this.players,
+    computation: (source, previous) => this.#computeScores(source, previous?.value),
+  });
 
-  get isValid() {
-    return this.form?.valid ?? false;
-  }
-
-  private _createForm(prevValue?: Record<string, number | null>) {
-    const controls: Record<string, FormControl<number | null>> = {};
-    this.players.forEach(p => {
-      controls[p.name] = this._fb.control(prevValue?.[p.name] ?? null, Validators.required);
-    })
-    return this._fb.group(controls);
-  }
-
-  getFormValue(): Record<string, number | null> {
-    if (!this.form) {
-      throw new Error("the form does not exist");
-    }
-
-    return this.form.getRawValue();
-  }
-
-  ngOnChanges(changes: SimpleChanges): void {
-    if(changes['enableWriting'] || changes['players']) {
-      if (this.enableWriting) {
-        const prevFormValue = this.form?.getRawValue();
-        this.form = this._createForm(prevFormValue);
-      } else if (this.form) {
-        delete this.form;
-      }
-    }
-
-    if (changes['enableWriting'] && this.enableWriting) {
-      setTimeout(() => {
-        this._host.nativeElement.querySelector<HTMLInputElement>('.player-input input')?.focus();
+  readonly form = form<FormModel>(this.#model, (form) => {
+    applyEach(form.players, (playerForm) => {
+      readonly(playerForm.name);
+      readonly(playerForm.score, {
+        when: () => !this.enableWriting(),
       });
+    });
+  });
+
+  readonly isValid = computed(() => this.form().valid());
+  readonly formValue = computed(() => this.#model().players.map((player) => ({...player, score: player.score ?? 0})));
+
+  constructor() {
+    afterRenderEffect(() => {
+      if (this.enableWriting()) {
+        this.#host.nativeElement.querySelector<HTMLInputElement>('.player-input input')?.focus();
+      }
+    });
+  }
+
+  #computeScores(players: RankedPlayer[], previousScores?: FormModel): FormModel {
+    return {
+      players: players.map((sourcePlayer) => ({
+        name: sourcePlayer.name,
+        score:
+          previousScores?.players.find((player) => player.name === sourcePlayer.name)?.score ?? null,
+      })),
     }
   }
 
@@ -84,4 +92,7 @@ export class PlayersComponent implements OnChanges {
     e.target.querySelector('input')?.focus();
   }
 
+  reset() {
+    this.#model.set(this.#computeScores(this.players()));
+  }
 }

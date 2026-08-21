@@ -4,22 +4,22 @@
 </div>
 
 <ng-container keyboard-nav-list>
-  @for(player of players; track player.name) {
+  @for(player of players(); track player.name) {
   <div
     class="player-row"
     mat-ripple
     (click)="onPlayerRowClicked($event)"
-    [matMenuTriggerFor]="enableWriting ? null : playerMenu.matMenu"
+    [matMenuTriggerFor]="enableWriting() ? null : playerMenu.matMenu"
     [matMenuTriggerData]="{ $implicit: player }"
   >
     <span class="player-rank" [class.winner]="player.rank === 1">#{{ player.rank }}</span>
     <span class="player-name">{{ player.name }}</span>
     <div class="player-input">
-      @if (form) {
+      @if (enableWriting()) {
       <input
         score-input
         inputmode="numeric"
-        [formControl]="form.controls[player.name]"
+        [formField]="form.players[$index].score"
         keyboard-nav-item
         [navIndex]="$index"
         (keydown.enter)="$last ? navItem.blur() : navItem.moveFocus(1)"
